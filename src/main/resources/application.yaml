@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: jpa-lab
+
+  datasource:
+    url: jdbc:h2:mem:jpalab
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true #SQL노출 여부
+    properties:
+      hibernate:
+        format_sql: true #SQL정렬 여부
