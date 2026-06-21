@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.List;
+
 @SpringBootTest
 public class MemberRepositoryTest {
     /*JUnit이 테스트용 Spring Context를 잠깐 띄움
@@ -38,7 +40,7 @@ public class MemberRepositoryTest {
 
     }
 
-//    @Disabled
+    @Disabled
     @Test
     @Transactional
     void findMemberById(){
@@ -82,6 +84,46 @@ public class MemberRepositoryTest {
                 .orElseThrow();
         System.out.println(">>>> updatedMember id :: " + updatedMember.getId());
         System.out.println(">>>> updatedMember name :: " + updatedMember.getName());
+
+    }
+
+    @Test
+    @Transactional
+    void findAllMember(){
+
+            memberRepository.save(new Member("하연산", "00011112222", "test1@test.com", "0"));
+            memberRepository.save(new Member("김연산", "11122223333","test2@test.com", "1"));
+
+            entityManager.flush();
+            entityManager.clear();
+
+            List<Member> members = memberRepository.findAll();
+
+            for (Member member : members) {
+                System.out.println(">>>> findAllmember id :: " + member.getId());
+                System.out.println(">>>> findAllmember name :: " + member.getName());
+            }
+        }
+
+    @Test
+    @Transactional
+    void deleteMember(){
+
+        Member savedMember = memberRepository.save(member);
+        entityManager.flush();
+        entityManager.clear();
+
+        Member foundMember = memberRepository.findById(savedMember.getId()).orElseThrow();
+        entityManager.flush();
+        entityManager.clear();
+        System.out.println(">>>> foundMember id :: " + member.getId());
+        System.out.println(">>>> foundMember name :: " + member.getName());
+
+        memberRepository.deleteById(foundMember.getId());
+        System.out.println(">>>> delete Member");
+
+        boolean isPresent = memberRepository.findById(savedMember.getId()).isPresent();
+        System.out.println(">>>> select Member isPresent :: " + isPresent);
 
     }
 }
