@@ -4,6 +4,8 @@
 3. 연관관계
 4. Dirty Checking
 5. Lazy Loading
+    - FetchType.LAZY: LoginHistory 조회 시 Member는 프록시로 두고, member.getName()처럼 실제 필드 접근 시 select가 발생한다.
+    - FetchType.EAGER: LoginHistory 조회 시점에 left join으로 Member까지 함께 조회한다.
 6. N+1 문제
 7. fetch join으로 해결
 
